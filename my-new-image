@@ -1,0 +1,46 @@
+Using username "ec2-user".
+Authenticating with public key "my-test-key"
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sat Jul 18 01:26:12 2026 from 111.223.176.110
+[ec2-user@ip-172-31-47-138 ~]$ mkdir my-website
+[ec2-user@ip-172-31-47-138 ~]$ cd my-website
+[ec2-user@ip-172-31-47-138 my-website]$ echo "Hello from my Docker image!" > index.html      
+
+[ec2-user@ip-172-31-47-138 my-website]$ echo "FROM httpd:latest" > Dockerfile
+[ec2-user@ip-172-31-47-138 my-website]$ echo "COPY ./index.html /usr/local/apache2/htdocs/" >> Dockerfile
+[ec2-user@ip-172-31-47-138 my-website]$ echo "COPY ./index.html /usr/local/apache2/htdocs/" >> Dockerfile
+[ec2-user@ip-172-31-47-138 my-website]$ cat Dockerfile
+FROM httpd:latest
+COPY ./index.html /usr/local/apache2/htdocs/
+COPY ./index.html /usr/local/apache2/htdocs/
+[ec2-user@ip-172-31-47-138 my-website]$ sudo docker build -t my-new-image .
+[+] Building 0.4s (8/8) FINISHED                                              docker:default
+ => [internal] load build definition from Dockerfile                                    0.1s
+ => => transferring dockerfile: 204B                                                    0.0s
+ => [internal] load metadata for docker.io/library/httpd:latest                         0.0s
+ => [internal] load .dockerignore                                                       0.0s
+ => => transferring context: 2B                                                         0.0s
+ => [1/3] FROM docker.io/library/httpd:latest                                           0.1s
+ => [internal] load build context                                                       0.1s
+ => => transferring context: 124B                                                       0.0s
+ => [2/3] COPY ./index.html /usr/local/apache2/htdocs/                                  0.0s
+ => [3/3] COPY ./index.html /usr/local/apache2/htdocs/                                  0.0s
+ => exporting to image                                                                  0.0s
+ => => exporting layers                                                                 0.0s
+ => => writing image sha256:01d9404949cb209c233eb21688a1a1c79ff620e01171c97bf0d455fe3d  0.0s
+ => => naming to docker.io/library/my-new-image                                         0.0s
+[ec2-user@ip-172-31-47-138 my-website]$ ^C
+[ec2-user@ip-172-31-47-138 my-website]$ sudo docker run -d -p 8080:80 --name my-custom-container my-new-image
+cf7ec61f505f3e076af0790853c195474811ef2ea6936c803e3a0dd8a3d8cc38
+[ec2-user@ip-172-31-47-138 my-website]$ curl localhost:8080
+Hello from my Docker image!
+[ec2-user@ip-172-31-47-138 my-website]$
